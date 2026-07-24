@@ -2,76 +2,59 @@ import { useMetronome } from './hooks/useMetronome';
 import { Pendulum } from './components/Pendulum';
 
 function App() {
-  const {
-    bpm,
-    setBpm,
-    isPlaying,
-    start,
-    stop,
-    volume,
-    setVolume,
-    beatCount,
-  } = useMetronome();
+  const { bpm, setBpm, isPlaying, start, stop, volume, setVolume, beatCount } = useMetronome();
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center px-6 py-12">
-      <div className="text-center max-w-xl w-full">
-
-        {/* Heading */}
-        <h1 className="text-6xl font-light tracking-tight text-gray-900">
-          Metronome
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center p-4" style={{ fontFamily: 'Courier New, monospace' }}>
+      <div className="text-center">
+        <h1 className="text-6xl font-bold tracking-widest text-gray-900 mb-1" style={{ letterSpacing: '0.2em', fontFamily: 'Courier New, monospace' }}>
+          ▮▮ METRO ▮▮
         </h1>
-
-        <p className="text-gray-400 text-lg mt-2 mb-16">
-          Keep your rhythm in perfect time
-        </p>
-
+        <p className="text-gray-500 text-sm mb-16 tracking-widest" style={{ letterSpacing: '0.15em' }}>PIXEL TIMING ENGINE</p>
+        
         {/* Pendulum */}
-        <div className="mb-16">
-          <Pendulum beatCount={beatCount} bpm={bpm} />
-        </div>
+        <Pendulum beatCount={beatCount} bpm={bpm} />
 
-        {/* BPM Card */}
-        <div className="bg-white rounded-3xl shadow-xl shadow-gray-200/70 border border-gray-100 p-8 mb-8">
-
-          <div className="text-6xl font-extralight text-gray-900">
-            {bpm}
+        {/* BPM Control */}
+        <div className="bg-white/40 backdrop-blur-sm border-2 border-gray-300 p-8 rounded-none mb-8 shadow-md" style={{ width: '320px', margin: '0 auto 32px' }}>
+          <div className="text-7xl font-bold text-gray-900 mb-6 tracking-widest" style={{ fontFamily: 'Courier New, monospace', letterSpacing: '0.1em' }}>
+            {String(bpm).padStart(3, '0')}
           </div>
-
-          <div className="uppercase tracking-[0.3em] text-xs text-gray-400 mt-2 mb-6">
-            BPM
-          </div>
-
           <input
             type="range"
             min="30"
             max="300"
             value={bpm}
-            disabled={isPlaying}
             onChange={(e) => setBpm(parseInt(e.target.value))}
-            className="slider w-full"
+            className="w-full h-3 bg-gray-300 border border-gray-400 cursor-pointer mb-4"
+            style={{ accentColor: '#1f2937' }}
+            disabled={isPlaying}
           />
+          <p className="text-gray-700 text-xs font-bold tracking-widest" style={{ letterSpacing: '0.2em' }}>B P M</p>
         </div>
 
-        {/* Play Button */}
-        <button
-          onClick={isPlaying ? stop : start}
-          className={`w-full rounded-2xl py-4 text-lg font-medium transition-all duration-300 shadow-lg ${
-            isPlaying
-              ? 'bg-gray-800 hover:bg-black text-white'
-              : 'bg-gray-900 hover:bg-black text-white'
-          }`}
-        >
-          {isPlaying ? 'Stop' : 'Start'}
-        </button>
+        {/* Play Button - Pixel style */}
+        <div className="mb-8">
+          <button
+            onClick={isPlaying ? stop : start}
+            className={`px-12 py-4 border-2 font-bold text-sm tracking-widest transition-all ${
+              isPlaying
+                ? 'bg-red-600 text-white border-red-800 hover:bg-red-700'
+                : 'bg-green-600 text-white border-green-800 hover:bg-green-700'
+            }`}
+            style={{
+              fontFamily: 'Courier New, monospace',
+              letterSpacing: '0.15em',
+              boxShadow: '4px 4px 0px rgba(0, 0, 0, 0.2)',
+            }}
+          >
+            {isPlaying ? '⏹ STOP' : '▶ START'}
+          </button>
+        </div>
 
-        {/* Volume Card */}
-        <div className="bg-white rounded-3xl shadow-xl shadow-gray-200/70 border border-gray-100 p-8 mt-8">
-
-          <div className="uppercase tracking-[0.3em] text-xs text-gray-400 mb-5">
-            Volume
-          </div>
-
+        {/* Volume Control */}
+        <div className="bg-white/40 backdrop-blur-sm border-2 border-gray-300 p-6 rounded-none" style={{ width: '320px', margin: '0 auto' }}>
+          <label className="block text-gray-900 text-xs font-bold mb-3 tracking-widest" style={{ letterSpacing: '0.15em' }}>VOLUME</label>
           <input
             type="range"
             min="0"
@@ -79,28 +62,16 @@ function App() {
             step="0.01"
             value={volume}
             onChange={(e) => setVolume(parseFloat(e.target.value))}
-            className="slider w-full"
+            className="w-full h-3 bg-gray-300 border border-gray-400 cursor-pointer"
+            style={{ accentColor: '#1f2937' }}
           />
-
-          <div className="mt-5 text-2xl font-light text-gray-900">
-            {Math.round(volume * 100)}%
-          </div>
+          <div className="text-gray-700 text-xs mt-3 font-bold tracking-wider">{String(Math.round(volume * 100)).padStart(3, '0')}%</div>
         </div>
 
-        {/* Beat */}
-        <div className="mt-10">
-
-          <div className="uppercase tracking-[0.3em] text-xs text-gray-400">
-            Beat
-          </div>
-
-          <div className="mt-2 text-4xl font-light text-gray-900">
-            {beatCount % 4 === 0 ? 1 : (beatCount % 4) + 1}
-            <span className="text-gray-400 text-2xl"> / 4</span>
-          </div>
-
+        {/* Beat Display */}
+        <div className="mt-8 text-gray-900 font-bold text-sm tracking-widest" style={{ fontFamily: 'Courier New, monospace', letterSpacing: '0.15em' }}>
+          BEAT: <span className="text-lg text-indigo-600">{beatCount % 4 === 0 ? '1' : (beatCount % 4)}</span> / 4
         </div>
-
       </div>
     </div>
   );
